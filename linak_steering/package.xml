@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>linak_steering</name>
+  <version>0.3.0</version>
+  <description>
+    ROS 2 driver for the Nexus V3 wheel system on the wheel CAN bus: 4 Sevcon Gen4 wheel
+    drives, 4 LINAK steering actuators and 4 LINAK frame-height actuators.
+    Nodes: wheel_driver (CANopen with python-can) and vehicle_control (drive modes,
+    limits, odometry). Target: ROS 2 Lyrical on Ubuntu 26.
+  </description>
+  <maintainer email="mvs-team@example.com">MVS team</maintainer>
+  <license>TODO</license>
+
+  
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-can</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

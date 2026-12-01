@@ -1,0 +1,51 @@
+# Settings of the Nexus V3 wheel system (wheel_driver + vehicle_control).
+#
+# This file contains the Sevcon drive login value (sevcon_password; see SEVCON_LOGIN.md).
+#
+# Only values someone may need to change are here. Fixed hardware facts (node IDs,
+# gear ratio, motor directions, stroke lengths, CAN timing) are constants in the code,
+# each with the old ROS 1 source it came from.
+# Values below are for robot V3-6 (the unit the old software came from): check the
+# wheel radius and the steering offsets on our robot (docs/01_driver_overview.md section 12).
+# Number types matter (ROS 2 refuses a wrong one): wheel_increments, sevcon_watchdog_ms and
+# sevcon_password are WHOLE numbers (no decimal point); every other number has a decimal point.
+
+# Read by BOTH nodes. Write decimals (0.0, not 0): ROS 2 refuses a whole number here.
+/**:
+  ros__parameters:
+    # steering zero offsets fr, fl, bl, br (old bcs-v3-6.launch:4-7). The driver converts
+    # angles to mm with them; vehicle control uses them for each wheel's steering range.
+    steering_offsets_rad: [-0.03, 0.0, 0.02, 0.02]
+    # hard limit per wheel (1.5 rad/s = 0.59 m/s). The driver clamps each wheel to it;
+    # vehicle control slows all four wheels together so the fastest stays below it.
+    max_wheel_speed_rad_s: 1.5
+
+wheel_driver:
+  ros__parameters:
+    can_channel: "can0"          # CAN interface of the wheel bus (old robot: canslow)
+    can_interface: "socketcan"   # always socketcan on the robot
+    sevcon_password: 19423       # Sevcon login (SEVCON_LOGIN.md).
+    speed_method: "auto"         # auto = check each drive's stored PDO layout at start,
+                                 #        use PDO if it matches, else SDO (like V1)
+                                 # pdo / sdo = force one method
+    wheels: "all"                # wheel drives to use: all | none | fr,fl,bl,br subset
+    steering: "all"              # steering actuators to use: all | none | subset
+    lift_enabled: true           # the 4 frame-height actuators (nodes 9-12)
+    lift_min_mm: 120.0           # lowest lift target (old height_min_limit; top is 350 mm)
+    sevcon_watchdog_ms: 0        # whole number. 0 = off (as the old system and V1). 500 = each drive stops
+                                 # by itself 0.5 s after this driver crashes or hangs (writes 0x1016/1 =
+                                 # node 69 + time in the drive and reads it back; a drive that refuses it is
+                                 # not started). Also the fix when the start-up log shows a "heartbeat check"
+                                 # error. Recommended when the hardware E-stop is bypassed; try it on the
+                                 # stands first (docs/02_operating_guide.md part E).
+
+vehicle_control:
+  ros__parameters:
+    wheel_radius: 0.395          # m. V3-6 config 0.395 (old defaults 0.385 / 0.404): measure ours
+    wheel_increments: 3          # whole number. Track setting of this robot (V3-6: 3 -> track 2.063 m)
+    default_mode: "car"          # mode at start: car | four_wheel | on_the_spot
+    max_linear_speed: 0.5        # m/s, hard limit for any command
+    max_linear_accel: 0.15       # m/s^2 speed-up and slow-down (the drives' own ramp, 0x6083 = 500, is ~0.14)
+    max_yaw_rate: 0.2            # rad/s, hard limit (also the fastest spin on the spot)
+    max_yaw_accel: 0.2           # rad/s^2 spin-up / spin-down on the spot
+    max_steering_rate: 0.35      # rad/s, how fast a steering angle may change

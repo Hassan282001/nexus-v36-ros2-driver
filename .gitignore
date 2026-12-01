@@ -1,0 +1,16 @@
+# ROS 2 / colcon build output (never commit)
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+# test output and recordings stay on the laptop
+tests/logs/
+*.log
+candump_*
+# editor files
+.vscode/
+.idea/
+*~
+.DS_Store

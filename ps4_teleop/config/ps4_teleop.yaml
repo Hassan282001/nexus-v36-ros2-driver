@@ -1,0 +1,41 @@
+# PS4 teleop settings. Button/axis numbers are for a DualShock 4 on Linux as joy_node reports
+# them (the launch file sets SDL_JOYSTICK_HIDAPI=0 for that). Check them once with
+#   ros2 topic echo /joy   (docs/02_operating_guide.md A5; all numbers below were confirmed on a
+#   DualShock 4 over USB on 2026-10-12). Button/axis numbers are whole numbers;
+#   every other number needs a decimal point (0.5, 15.0).
+
+ps4_teleop:
+  ros__parameters:
+    input_source: "joy"            # joy (joy_node) | device (read device_path directly)
+    device_path: "/dev/input/js0"
+    axis_steer: 0                     # left stick left/right (left = +1)
+    axis_brake: 2                     # L2
+    axis_throttle: 5                  # R2
+    axis_dpad_vertical: 7             # d-pad (4 arrow buttons, not the touchpad) up/down (up = +1)
+    button_mode_on_the_spot: 0        # Cross
+    button_stop: 1                    # Circle
+    button_mode_car: 2                # Triangle
+    button_mode_four_wheel: 3         # Square
+    button_speed_down: 4              # L1
+    button_speed_up: 5                # R1
+    button_disable: 8                 # Share
+    button_enable: 9                  # Options
+    speed_start: 0.1                  # m/s, speed limit when the teleop starts
+    speed_step: 0.05                  # m/s per R1 / L1 press
+    speed_max: 0.5                    # m/s, highest speed limit with R1
+    max_curvature: 0.18               # 1/m at full stick (0.18 = 5.5 m radius)
+    max_spin_rate: 0.2                # rad/s on the spot at full R2 and the top speed limit
+    lift_step_mm: 15.0                # mm ahead of the current height while the d-pad is held
+    lift_min_mm: 120.0                # lift range (mm); the driver checks it too
+    lift_max_mm: 350.0
+    stick_deadzone: 0.1               # stick values below this count as centred
+    trigger_deadzone: 0.05            # trigger travel below this counts as released
+    input_timeout_s: 0.5              # s without controller data -> stop
+
+joy_node:
+  ros__parameters:
+    device_id: 0                   # first game controller
+    deadzone: 0.05
+    autorepeat_rate: 20.0          # /joy repeats at 20 Hz even when nothing changes, so a trigger held steady is
+                                   # not mistaken for a lost controller (a pulled USB cable is still noticed at
+                                   # once; a silent Bluetooth drop only when Linux removes the controller)
