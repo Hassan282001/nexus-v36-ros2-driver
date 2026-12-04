@@ -96,7 +96,7 @@ flowchart TD
 | 9 | one wheel / one actuator at a time | ✅ tested 2026-10-13 and 2026-11-04 |
 | 10 | shut down | ✅ tested |
 | C | troubleshooting | column "Seen on the robot?" |
-| D | offline tests | ✅ 2026-10-12 (109 passed, CHAIN_OK, ROS 2 test passed) |
+| D | offline tests | ✅ 2026-10-12, again 2026-12-01 (109 passed, CHAIN_OK, ROS 2 test passed) |
 | E | drive watchdog test | ⚠️ not tested |
 
 ---
@@ -408,7 +408,7 @@ Keep the candump file, the T2 / T3 logs and `ros2 topic echo /wheel_driver/statu
 
 ## Part D. Offline tests (no robot, no CAN adapter)
 
-**Status:** ✅ 2026-10-12: 109 passed, CHAIN_OK, ROS 2 test ALL PASSED
+**Status:** ✅ 2026-10-12, again 2026-12-01 after the launch fix: 109 passed, CHAIN_OK, ROS 2 test ALL PASSED
 
 Unplug the PEAK adapter first: the tests never touch a real adapter (the simulator refuses any interface that is not
 `vcan`).

@@ -51,4 +51,4 @@ The packages are found in the repository root (the folder above `tests/`); to te
 `NEXUS_PKG_DIR` to the folder that holds `linak_steering/` and `ps4_teleop/`. `LINAK_TEST_LOG_DIR=<dir>` saves the bus traffic of each pytest
 scenario in candump format.
 
-Last full run 2026-10-12 on Ubuntu 26.04.1, ROS 2 Lyrical (Fast DDS), Python 3.14.4, python-can 4.6.1.
+Last full run 2026-12-01 (109 passed, CHAIN_OK, ROS 2 test ALL PASSED; first full run 2026-10-12) on Ubuntu 26.04.1, ROS 2 Lyrical (Fast DDS), Python 3.14.4, python-can 4.6.1.

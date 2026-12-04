@@ -551,7 +551,7 @@ launch arguments override the config (2026-10-13).
 
 ## 16. Offline tests (`tests/`)
 
-| Test | What it checks | Result 2026-10-12 |
+| Test | What it checks | Result 2026-10-12 (same on 2026-12-01) |
 |---|---|---|
 | `wheel_bus_sim.py` | a CAN bus simulator with 4 Sevcons and 8 LINAKs (options: fault injection, main power off, no lift); refuses any SocketCAN interface that is not `vcan` | used by the tests |
 | `python3 -m pytest -q tests` | 109 unit and system tests: conversions, CANopen, drives, actuators, the driver against the simulator, vehicle control, teleop | 109 passed |
